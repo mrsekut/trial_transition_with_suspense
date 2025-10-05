@@ -1,4 +1,5 @@
 import { useState, useTransition, Suspense, use } from "react";
+import "./index.css";
 
 // 重い処理をシミュレート（指定時間待機）
 function delay(ms: number) {
@@ -29,21 +30,16 @@ function SearchResults({ query }: { query: string }) {
 	const results = use(fetchSearchResults(query));
 
 	return (
-		<div style={{ marginTop: "20px" }}>
-			<h3>検索結果: "{query}"</h3>
+		<div className="mt-5">
+			<h3 className="text-lg font-semibold">検索結果: "{query}"</h3>
 			{results.length === 0 ? (
-				<p style={{ color: "#999" }}>結果がありません</p>
+				<p className="text-gray-400">結果がありません</p>
 			) : (
-				<ul style={{ listStyle: "none", padding: 0 }}>
+				<ul className="list-none p-0">
 					{results.map((result, i) => (
 						<li
 							key={i}
-							style={{
-								padding: "10px",
-								margin: "5px 0",
-								background: "#f0f0f0",
-								borderRadius: "4px",
-							}}
+							className="p-2.5 my-1.5 bg-gray-100 rounded"
 						>
 							{result}
 						</li>
@@ -68,19 +64,13 @@ function App() {
 	};
 
 	return (
-		<div style={{ padding: "40px", maxWidth: "600px", margin: "0 auto" }}>
-			<div
-				style={{
-					display: "flex",
-					alignItems: "center",
-					marginBottom: "20px",
-				}}
-			>
+		<div className="p-10 max-w-3xl mx-auto">
+			<div className="flex items-center mb-5">
 				<Input onChange={handleChange} />
 				{isPending && (
 					<>
 						<Spinner />
-						<span style={{ marginLeft: "10px", color: "#3498db" }}>
+						<span className="ml-2.5 text-blue-500">
 							更新中...
 						</span>
 					</>
@@ -88,14 +78,9 @@ function App() {
 			</div>
 
 			<div
-				style={{
-					border: "1px solid #e0e0e0",
-					borderRadius: "8px",
-					padding: "20px",
-					minHeight: "200px",
-					opacity: isPending ? 0.6 : 1,
-					transition: "opacity 0.3s",
-				}}
+				className={`border border-gray-300 rounded-lg p-5 min-h-[200px] transition-opacity duration-300 ${
+					isPending ? "opacity-60" : "opacity-100"
+				}`}
 			>
 				<Suspense fallback={<LoadingResults />}>
 					<SearchResults query={query} />
@@ -115,58 +100,22 @@ function Input({
 			type="text"
 			placeholder="検索キーワードを入力..."
 			onChange={onChange}
-			style={{
-				flex: 1,
-				padding: "12px",
-				fontSize: "16px",
-				border: "2px solid #ddd",
-				borderRadius: "8px",
-				outline: "none",
-				transition: "border-color 0.3s",
-			}}
-			onFocus={(e) => (e.currentTarget.style.borderColor = "#3498db")}
-			onBlur={(e) => (e.currentTarget.style.borderColor = "#ddd")}
+			className="flex-1 p-3 text-base border-2 border-gray-300 rounded-lg outline-none transition-colors duration-300 focus:border-blue-500"
 		/>
 	);
 }
 
 function Spinner() {
 	return (
-		<span
-			style={{
-				display: "inline-block",
-				width: "20px",
-				height: "20px",
-				border: "3px solid #f3f3f3",
-				borderTop: "3px solid #3498db",
-				borderRadius: "50%",
-				animation: "spin 1s linear infinite",
-				marginLeft: "10px",
-			}}
-		>
-			<style>{`
-        @keyframes spin {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-      `}</style>
-		</span>
+		<span className="inline-block w-5 h-5 border-[3px] border-gray-100 border-t-blue-500 rounded-full animate-spin ml-2.5" />
 	);
 }
 
 function LoadingResults() {
 	return (
-		<div
-			style={{
-				marginTop: "20px",
-				padding: "20px",
-				background: "#f9f9f9",
-				borderRadius: "8px",
-				textAlign: "center",
-			}}
-		>
+		<div className="mt-5 p-5 bg-gray-50 rounded-lg text-center">
 			<div>🔍 検索中...</div>
-			<div style={{ marginTop: "10px" }}>
+			<div className="mt-2.5">
 				<Spinner />
 			</div>
 		</div>
